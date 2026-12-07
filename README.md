@@ -70,7 +70,7 @@ this repository's skill collection to clients supporting that plugin format.
 - `principle-test-behavior-not-implementation`: imported pstack testing principle;
   provenance and license in its directory.
 - `grill-me`: upstream Matt Pocock interview skill that stress-tests a plan round by
-  round; it calls `grilling`. Provenance and license in each directory.
+  round; it calls `grilling`. Provenance in each directory.
 - `full-send`: upstream Theo Browne (tstack) skill that takes a change to a merged PR
   unattended. It calls `sol-loop`, `file-pr`, and `babysit-pr`, which use
   `leaving-pr-comments`; all are imported unchanged. `sol-loop` needs a harness
