@@ -69,6 +69,12 @@ this repository's skill collection to clients supporting that plugin format.
   tools/skills and is not a generic prerequisite for every project.
 - `principle-test-behavior-not-implementation`: imported pstack testing principle;
   provenance and license in its directory.
+- `grill-me`: upstream Matt Pocock interview skill that stress-tests a plan round by
+  round; it calls `grilling`. Provenance and license in each directory.
+- `full-send`: upstream Theo Browne (tstack) skill that takes a change to a merged PR
+  unattended. It calls `sol-loop`, `file-pr`, and `babysit-pr`, which use
+  `leaving-pr-comments`; all are imported unchanged. `sol-loop` needs a harness
+  that can run GPT Sol (T3 Code's `delegate_task`).
 - `trim-tests`: cut a PR's tests (or a whole suite) by about 80% of lines while
   keeping about 80% of core coverage, measured before and after.
 - `sync-skills`: pull every skill repo up to date, merge locally diverged skills,
