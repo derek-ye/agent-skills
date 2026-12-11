@@ -10,6 +10,10 @@ symlinks do not fetch remote changes.
 
 - **Start-to-finish work:** `dev-workflow` turns intent into a behavior contract,
   implementation slices, verification, independent review, and a PR briefing.
+- **Ticket to PR with one decision round:** `ticket-to-pr` reads the backend and
+  existing code first, asks one batch of decisions, then builds, proves and
+  publishes. A three-model panel votes on contested review-bot findings, and
+  problems in the code underneath are ticketed, not treated as blockers.
 - **Already implemented:** `review-pipeline` applies the code pass, runs project
   verification, and delegates to `code-review-loop`.
 - **Review only:** `code-review-loop` uses independent correctness/impact and
