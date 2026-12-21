@@ -5,6 +5,13 @@ description: Orchestrate independent correctness and code-quality reviews, adjud
 
 # Evidence-based review loop
 
+Keep review-only requests read-only. When Derek asks for selected fixes
+and discussion of the rest, change only the agreed items. A question
+about a suggestion is a request for an explanation.
+
+Apply [Derek’s code principles](../derek-code-principles/SKILL.md) to the actual diff.
+Tell reviewers which parts have already received human review.
+
 The parent orchestrates and owns the verdict. For nontrivial changes use two fresh
 reviewers when delegation is available and authorized. Give them the same intent,
 complete diff, surrounding code, and raw evidence independently. Do not share one
@@ -110,6 +117,14 @@ completed, otherwise PASS:
 - **LIMIT_REACHED:** substantive review/fix work remains when the round or progress
   limit ends automation. Missing routine acceptance checks alone do not exhaust
   the review budget.
+
+For a stack, identify the base and head of the PR under review. Check what
+has actually landed and what first becomes reachable in a later PR. If a
+check fails, inspect its output. Separate a blocker on this PR from a risk
+before rollout and an optional simplification. Explain the smallest remedy
+and its cost to existing review. Moving identical code can still lose
+approval or detach comments. Treat any accepted check failure as specific
+to that decision and report the actual result.
 
 Default to a short chat handoff: **outcome → behavior changed → evidence →
 unresolved decisions/next action**. Identify the reviewed candidate and disclose

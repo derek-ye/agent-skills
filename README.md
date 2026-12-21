@@ -60,6 +60,11 @@ this repository's skill collection to clients supporting that plugin format.
   behavior, impact, edge cases and unintended effects; also supports event walkthroughs.
 
 - `create-skill`: interview and codify technical workflows with evidence and review.
+- `architecture-walkthrough`: trace a feature through its components, types and state changes.
+- `caveman`: switch to terse replies on request while keeping code and commits clear.
+- `derek-code-principles`: choose simple designs and evaluate review suggestions.
+- `keep-high-value-tests`: identify the distinct failures each test protects against.
+- `pr-review-packet`: explain a diff by behavior, risks and coverage gaps.
 - `agent-orchestration`: delegation, ownership, checkpoints, verification, and follow-through.
 - `guided-pr-review`: live PR walkthroughs ordered by risk, with unfamiliar patterns explained first.
 - `derek-code-pass`: scoped structure, comment, and behavioral-test preferences.

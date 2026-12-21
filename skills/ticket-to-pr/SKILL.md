@@ -11,7 +11,8 @@ Match the work to the task. For a small task, do steps 1–3 briefly and inline,
 
 ## How Derek works
 
-These apply at every step, and go into every agent brief.
+Apply [Derek’s code principles](../derek-code-principles/SKILL.md) when choosing the design.
+Carry the relevant constraints into each agent brief.
 
 - Build only what the task needs. If you added anything extra, say what and why in one line, or take it out.
 - Pick the simplest design that works. If rewriting is simpler than patching, say so before you patch.
@@ -57,7 +58,9 @@ Choose a default yourself only when it cannot change what the user sees or the s
 
 List each PR with its purpose, base, what it depends on, files it shares with another PR, and rough size. This list goes on the decision card.
 
-- One PR does one thing.
+- One PR does one thing. Before moving reviewed code, compare the churn with a
+  smaller follow-up. Check for dependent PRs and identify the first consumer
+  of each new file. Verify affected layers against their actual bases.
 - A change to a shared component goes in its own PR when it can be reviewed, tested and merged alone.
 - Follow the repo's branch rules. Never rebase or force-push without Derek's say-so.
 

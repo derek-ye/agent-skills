@@ -10,6 +10,9 @@ stage only for a changed patch, failure, or material gap. Follow repository
 instructions and existing authorization. This skill does not authorize merging,
 deploying, messaging others, or changing unrelated work.
 
+Use [Derek’s code principles](../derek-code-principles/SKILL.md) when choosing the smallest
+implementation that satisfies the behavior contract.
+
 ## 1. Define the change
 
 Read repository instructions, affected implementation, and relevant tests.

@@ -16,7 +16,10 @@ claims do not prove untested behavior. Return grounded findings; none is valid.
 
 ## Structure and taste reviewer
 
-Read derek-code-pass as a rubric, not permission to edit. Assess data shapes,
+Use [Derek’s code principles](../../derek-code-principles/SKILL.md) and
+derek-code-pass as read-only rubrics. For a proposed simplification, name
+what disappears, the caller invariant that makes it safe and a case that
+would break if that assumption were false. Assess data shapes,
 ownership, boundary clarity, duplicated contracts, unnecessary wrappers, scattered
 conditionals, and tests without distinct behavioral protection. Prefer concrete
 simplification removing moving parts to generic requests for abstraction. Respect

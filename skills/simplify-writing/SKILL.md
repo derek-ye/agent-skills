@@ -23,6 +23,10 @@ level. Keep the meaning and useful context; cut the work the reader must do.
 
 ## Write plainly
 
+- Prefer active voice. Lead with who does what. When explaining a team decision,
+  use "We do X because Y." For example, "We run the replacement in the background
+  because a large chart can take longer than an HTTP request allows." Skip the
+  reason when it's obvious. If a specific person or system acts, name them.
 - Use familiar words, active verbs, and short, connected sentences. Prefer
   "use" to "leverage" and "move shared code" to "decouple shared dependencies."
 - Avoid jargon and unexplained acronyms. Keep an exact technical term when it

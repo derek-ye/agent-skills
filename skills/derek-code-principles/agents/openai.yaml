@@ -1,0 +1,4 @@
+interface:
+  display_name: "Derek’s Code Principles"
+  short_description: "Choose the smallest change that preserves real behavior"
+  default_prompt: "Use $derek-code-principles to assess this change against the actual callers and suggest the simplest approach that preserves their behavior."

@@ -3,7 +3,9 @@ name: derek-code-pass
 description: Refine changed code before review using Derek's preferences for simple structure, direct comments, and focused tests.
 ---
 
-Review the current task's diff and make worthwhile improvements directly.
+Use [Derek’s code principles](../derek-code-principles/SKILL.md) as the rubric.
+In review-only mode, report findings without editing. When changes are
+requested, make worthwhile improvements within the agreed scope.
 No changes is a valid outcome. Don't manufacture cleanup to demonstrate
 that the skill ran.
 
