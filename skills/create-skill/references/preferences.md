@@ -23,7 +23,7 @@ Source: Derek's interview for this skill. These are durable authoring preference
 
 These are explicit in existing skills, but extrapolating them to every skill is a proposed default rather than a newly confirmed universal rule.
 
-- [Intentional UI copy](../../intentional-ui-copy/SKILL.md): retain copy that helps action or explains real state; remove decorative or repetitive copy. Apply to product copy tasks.
+- [UI copy and typography](../../derek-design-preferences/SKILL.md): retain copy that helps action or explains real state; remove decorative or repetitive copy. Apply to product copy tasks.
 - [Work priority summary](../../work-priority-summary/SKILL.md): lead with recommendations, use plain language and source links, distinguish facts from recommendations, and ask materially useful questions. Use this as a proposed reporting default.
 - [Weekly todos](../../update-weekly-todos/SKILL.md): preserve user edits and states, reconcile instead of duplicating, and do not invent commitments or completion. Relevant to updates of existing artifacts.
 - Repository review workflows favor evidence-based findings and allow a clean review. Useful as a review default; imported skill rhetoric is not automatically Derek's voice.

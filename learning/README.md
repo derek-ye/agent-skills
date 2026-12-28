@@ -41,8 +41,8 @@ printf '# Index\n\n## Topics\n\n' > ~/Documents/"Learning Vault"/Index.md
 ## Install
 
 The skills link to each other by relative path, so keep the three folders
-side by side. `skills/sync-skills/scripts/sync.sh --link` and the loop in the
-root README link them along with everything under `skills/`.
+side by side. Follow the [installation instructions](../README.md#installation)
+to include them while respecting retired skill exclusions.
 
 ## Credit
 

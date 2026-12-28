@@ -31,24 +31,25 @@ See [workflow design](docs/review-design.md) for roles and evaluation.
 
 ## Installation
 
-Link every skill directory under `~/.agents/skills` (Codex) and
-`~/.claude/skills` (Claude Code). From this repo; rerun after adding a skill:
+From this checkout, inspect the proposed links first. The installer fetches
+remote refs and reports on this repository and other repositories found through
+existing Claude and Codex links.
 
 ```sh
-for dir in "$HOME/.agents/skills" "$HOME/.claude/skills"; do
-  mkdir -p "$dir"
-  for skill in "$PWD"/skills/*/ "$PWD"/learning/*/; do
-    [ -e "$dir/$(basename "$skill")" ] || ln -s "${skill%/}" "$dir/$(basename "$skill")"
-  done
-done
+skills/sync-skills/scripts/sync.sh "$(pwd -P)"
 ```
 
-Inspect existing destinations first and preserve independent edits. Keep built-in
-and unrelated skills in place. Link the referenced sibling skills too, including
-`derek-code-pass`, `derek-design-preferences`, and `pr-description-style`. A linked
-skill's relative resources resolve from its real directory. Installed clients may
-need a new session to discover new skills. The Claude plugin manifest also exposes
-this repository's skill collection to clients supporting that plugin format.
+For a full installation, review that report, then run:
+
+```sh
+skills/sync-skills/scripts/sync.sh --link "$(pwd -P)"
+```
+
+Use the installer’s exclusions for retired skills and superseded copies.
+Avoid manually linking every folder. A curated installation can intentionally
+omit skills. Keep one active copy per client and preserve local edits.
+A linked skill resolves its references from its real directory. Open a new
+session after changing links and verify the skill picker.
 
 ## Other skills
 
@@ -75,8 +76,7 @@ this repository's skill collection to clients supporting that plugin format.
   unattended. It calls `sol-loop`, `file-pr`, and `babysit-pr`, which use
   `leaving-pr-comments`; the babysitting workflow is locally adapted.
   `sol-loop` needs a harness that can run GPT Sol (T3 Code's `delegate_task`).
-- `sync-skills`: pull every skill repo up to date, merge locally diverged skills,
-  and link every skill for Claude Code and Codex (`scripts/sync.sh`).
+- `sync-skills`: inspect and reconcile active skill links for Claude Code and Codex.
 
 ## Checks
 

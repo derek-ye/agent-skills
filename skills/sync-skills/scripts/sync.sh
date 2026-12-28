@@ -7,6 +7,20 @@ LINK=0
 DESTS=("$HOME/.claude/skills" "$HOME/.agents/skills")
 [ -n "${SKILL_DESTS:-}" ] && read -ra DESTS <<< "$SKILL_DESTS"  # for testing
 
+# Old checkouts can still contain commands that were retired or consolidated.
+retired() {
+  case "$1" in
+    architecture-walkthrough|brainstorming|caveman|code-review-loop|dev-workflow|\
+    dispatching-parallel-agents|executing-plans|finishing-a-development-branch|\
+    grill-me|grill-with-docs|guided-pr-review|intentional-ui-copy|keep-high-value-tests|\
+    model-picking|ponytail|pr-review-packet|pr-to-review|principle-test-behavior-not-implementation|\
+    receiving-code-review|requesting-code-review|review-pipeline|simplify-loop|socratic-tutor|\
+    subagent-driven-development|test-audit|test-driven-development|ticket-to-pr|trim-tests|\
+    using-git-worktrees|verification-before-completion|writing-plans|writing-skills) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
 # Repos = extra args + git repos that existing install links point into.
 repos=("$@")
 for dest in "${DESTS[@]}"; do
@@ -32,12 +46,32 @@ for repo in "${repos[@]}"; do
     [ -d "$skill" ] || continue
     skill=${skill%/}; name=$(basename "$skill")
     if [ ! -f "$skill/SKILL.md" ]; then echo "NO-SKILL-MD $skill"; continue; fi
-    fm=$(sed -n '2,/^---$/p' "$skill/SKILL.md" | sed -n 's/^name: *//p' | tr -d '"')
+    fm=$(sed -n '2,/^---$/p' "$skill/SKILL.md" | sed -n 's/^name: *//p' | tr -d "\"'")
+    if retired "$name" || retired "$fm"; then
+      echo "RETIRED $skill"
+      continue
+    fi
+    # Only the consolidated grilling skill should be installed.
+    case "${repo%/}/$name" in */derek-claude-config/grilling|derek-claude-config/grilling) continue ;; esac
     [ "$fm" = "$name" ] || echo "NAME-MISMATCH $skill (frontmatter: $fm)"
     for dest in "${DESTS[@]}"; do
       target="$dest/$name"
+      # Codex discovers both roots. Keep an existing installation in its own root.
+      case "${dest%/}" in
+        "$HOME/.agents/skills") other="$HOME/.codex/skills/$name" ;;
+        "$HOME/.codex/skills") other="$HOME/.agents/skills/$name" ;;
+        *) other="" ;;
+      esac
+      if [ -n "$other" ] && [ -f "$other/SKILL.md" ]; then
+        if [ -f "$target/SKILL.md" ]; then
+          echo "DUPLICATE $target and $other"
+        elif [ ! "$other" -ef "$skill" ]; then
+          echo "POINTS-ELSEWHERE $other (repo: $skill)"
+        fi
+        continue
+      fi
       if [ -L "$target" ]; then
-        [ "$(readlink "$target")" = "$skill" ] || echo "POINTS-ELSEWHERE $target -> $(readlink "$target") (repo: $skill)"
+        [ "$target" -ef "$skill" ] || echo "POINTS-ELSEWHERE $target -> $(readlink "$target") (repo: $skill)"
       elif [ -e "$target" ]; then
         echo "PLAIN-DIR $target (repo has $skill)"
       elif [ $LINK = 1 ]; then
