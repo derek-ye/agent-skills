@@ -75,7 +75,7 @@ List each PR with its purpose, base, what it depends on, files it shares with an
 
 - Run the check from the card. For a bug, watch the same repro fail and then pass.
 - For UI, run the real surface and look at it. Green mocked tests do not prove the screen works.
-- Read your own diff for work that does nothing, repeated queries, and a smaller way to do the same thing. Run `~/.codex/skills/keep-high-value-tests` on the tests.
+- Read your own diff for work that does nothing, repeated queries, and a smaller way to do the same thing. Run [test-guidance](../test-guidance/SKILL.md) on added or changed tests.
 - One agent that did not write the code reviews the diff once. Check each finding against the code yourself and fix the confirmed ones. No second round unless a fix was large.
 - Push when this passes, unless the repo has its own rule for when to push.
 
