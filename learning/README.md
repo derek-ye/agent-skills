@@ -9,7 +9,18 @@ Three skills that turn an agent chat thread into a tutor with a memory.
 - `learn-graph`: owns the knowledge graph the other two read and write, and the
   note formats and helper script that go with it.
 
-Start with `/learn-probe <topic>`. Continue later with `/learn-teach`.
+Start with `/learn-probe <topic>` in Claude or `$learn-probe <topic>` in Codex.
+Continue with `learn-teach`. Link each skill once per client. Codex discovers
+`~/.agents/skills` already, so skip a second copy in `~/.codex/skills`.
+
+## Pending interests
+
+During a walkthrough, “I want to learn about backpressure later” can add
+one unchecked goal to `Pending.md` in the existing private vault. An ordinary
+question or a read-only walkthrough saves nothing. Ask “what did I want
+to learn later?” to list goals, or “start a lesson from my pending interests”
+to choose one. Only a confirmed lesson moves the goal into a session.
+See [the queue format](learn-graph/references/formats.md#pending-interests).
 
 ## The vault
 
@@ -24,7 +35,7 @@ printf '# Index\n\n## Topics\n\n' > ~/Documents/"Learning Vault"/Index.md
 ```
 
 `learn-graph/scripts/graph.py` reads the vault (`outline`, `neighbours`,
-`find`, `lint`). It needs Python 3.9 or later and no packages. Pass
+`find`, `pending`, `lint`). It needs Python 3.9 or later and no packages. Pass
 `--vault PATH` to use another folder.
 
 ## Install

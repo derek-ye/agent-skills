@@ -2,6 +2,18 @@
 
 Three kinds of note. Copy the shapes exactly; `scripts/graph.py` parses them.
 
+## Pending interests
+
+Outside the three note types, optional `Pending.md` at the vault root holds
+plain one-line goals in the learner’s words. Use no links or metadata.
+
+```markdown
+- [ ] Predict when backpressure slows a producer
+```
+
+Change only the selected box to `[x]` once a confirmed lesson has a saved
+session for that goal. Checked means picked up, with no claim about ability.
+
 ## Idea note: `Graph/<Name>.md`
 
 ```markdown

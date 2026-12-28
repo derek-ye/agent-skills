@@ -1,6 +1,6 @@
 ---
 name: learn-probe
-description: Default entry point when Derek wants to learn a topic. Clarifies what he wants to understand, finds the edge of what he already understands on everything that goal depends on, and plans the shortest path from there to the goal, building on his Learning Vault. Use for "teach me X", "I want to learn X", "I want to understand X", "start a lesson", "find my level on X", or "learn-probe". Prefer this over socratic-tutor unless he asks for that skill by name or asks to be quizzed or drilled. Not for a one-off explanation, for continuing a lesson already planned (use learn-teach), or for graph upkeep (use learn-graph).
+description: Default entry point when Derek wants to learn a topic. Clarifies what he wants to understand, finds the edge of what he already understands on everything that goal depends on, and plans the shortest path from there to the goal, building on his Learning Vault. Use for "teach me X", "I want to learn X", "I want to understand X", "start a lesson", "find my level on X", or "learn-probe". Also use when starting a lesson from a pending interest. Not for a one-off explanation, for continuing a lesson already planned (use learn-teach), or for graph upkeep (use learn-graph).
 ---
 
 # Probe and plan
@@ -11,11 +11,22 @@ Read [asking questions and reading answers](../learn-graph/references/answers.md
 
 ## 1. Settle the goal
 
-First look in `~/Documents/Learning Vault/Sessions/` for a note on this topic with `status: probing`. If there is one, continue it from its Log instead of starting again.
+For read-only, no-save or walkthrough detours, keep all steps in chat, including
+the handoff. Skip every write, even logging, status changes and queue updates.
+
+When asked to start from pending interests, use `learn-graph`’s `graph.py pending`.
+Ask which open goal to use unless already specified. If empty, ask for a topic.
+Treat goals as preferences only. Never infer gaps, mastery or a starting level
+from them. A request just to list goals ends with the list.
+
+With a topic, look in `~/Documents/Learning Vault/Sessions/` for a note on this topic with `status: probing`. If there is one, continue it from its Log instead of starting again.
 
 Ask what they want to understand and to what depth, one question at a time, until you could tell whether a lesson had succeeded. If they do not know the terrain well enough to say, record that the lesson starts with orientation and move on.
 
-Create the session note (`learn-graph` formats) with the goal and `status: probing`.
+Once the learner agrees, create the session note (`learn-graph` formats) with
+the goal and `status: probing` unless resuming. Only after confirming the session
+is saved, mark a selected pending goal picked up per the queue format. Leave
+it open if the user declines, the save fails or the session is chat-only.
 
 Done when the goal is one or two sentences the learner agrees with.
 

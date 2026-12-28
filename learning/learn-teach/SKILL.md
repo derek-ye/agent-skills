@@ -9,6 +9,9 @@ Walk from what the learner already holds to the goal, one reasoning step at a ti
 
 Read [asking questions and reading answers](../learn-graph/references/answers.md) now. It governs every question, the voice, and accuracy.
 
+For read-only, no-save or walkthrough detours, use the plan in chat.
+Skip every write below, including session logs, status changes and graph saves.
+
 ## Start or resume
 
 Open the session note. With no note in this thread, take the one in `~/Documents/Learning Vault/Sessions/` with the latest date in its name whose status is `planned`, `teaching` or `paused`. If several topics are open, ask which.

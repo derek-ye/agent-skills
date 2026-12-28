@@ -7,7 +7,8 @@ description: Apply Derek’s engineering preferences when designing, simplifying
 
 Start with one real input, the outcome the user needs, and what must stay
 unchanged. Use these questions to choose between implementations. Skip the
-checklist in the handoff.
+checklist in the handoff. For UI decisions involving shared components, state
+or discoverability, consult the relevant [frontend examples](references/frontend.md).
 
 ## What can we avoid building?
 
@@ -16,10 +17,27 @@ checklist in the handoff.
   supplies it. To reset a draft, reuse its original protected rows if that is
   exactly what should survive. If manual edits must survive too, resetting to
   that snapshot would lose data. Establish the behavior before simplifying.
-- **Look for a smaller change by deletion.** Check what the shared component
-  already does. If it highlights invalid cells and shows a tooltip, send it
+- **Reuse what fits.** Check the local pattern, standard library, platform
+  features and installed dependencies before adding code or a package.
+  For example, use CSS for layout when it handles the required states.
+  Add a dependency when it solves a concrete gap worth maintaining.
+- **Share behavior that should change together.** Compare sibling callers.
+  Enforce a common guard once. Keep product decisions that can vary with the
+  caller and pass only the capability the shared code needs.
+- **Model identity and lifetime.** Follow one record through a rename, a
+  refresh and a switch to another record. Decide which changes should preserve
+  a draft and which should reset it. Check what the data contract guarantees.
+- **Make behavior consistent and discoverable.** Try the task from a fresh
+  start. Can someone find the action and understand a restriction? Compare
+  similar surfaces and explain differences through the user's task.
+- **Establish the invariant before deleting code.** Name a case the extra
+  logic protects and trace it through the simpler version. Keep the complexity
+  if removing it breaks that case. Check what the shared component already does.
+  If it highlights invalid cells and shows a tooltip, send it
   the error once. Remove duplicate rendering, state and styles. Check what
-  keyboard users can still reach.
+  keyboard users can still reach. Preserve required behavior, accessibility,
+  permissions, input validation and error handling that prevents data loss.
+  Prefer the clearest correct solution, even when it takes a few more lines.
 - **Be lazy about work.** Keep optional features cheap for callers that never
   use them. Avoid building a row index on every edit when there are no errors
   to map. Prefer the obvious expression when an optimization has no meaningful
@@ -45,9 +63,18 @@ checklist in the handoff.
   the tradeoff before moving reviewed code across PRs. Check each affected base
   and distinguish standalone checks from results on the combined stack.
 
+## Delegated ownership
+
+When Derek hands you a PR or subtask, take responsibility for the outcome.
+Use his preferences to decide routine tradeoffs, verify the result and bring
+him a recommendation on the consequential decisions that remain. Leave the
+final review, approval and merge to Derek unless he delegates them separately.
+
 ## Learning from feedback
 
-Treat explicit choices as evidence. Keep open questions, reviewer
-suggestions and one-off exceptions separate from standing preferences.
-When asked to improve these principles, record the decision and when it applies. Replace overlapping advice
-and keep project history in the project.
+Apply corrections to the task. For standing guidance, propose the smallest
+change with original evidence, an exception and a test case. Only edit a
+skill when Derek approves that specific rule or explicitly requests it.
+Repeated choices alone qualify for investigation. A question, bot comment,
+agent summary, merge or silence cannot establish a preference. Keep private
+examples outside the skill. Never publish as part of learning.

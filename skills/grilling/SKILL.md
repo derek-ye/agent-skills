@@ -1,30 +1,28 @@
 ---
 name: grilling
-description: Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.
+description: Stress-test a plan, idea, or decision through an adaptive interview. Use when the user asks to be grilled, wants their assumptions challenged, or asks to pressure-test a proposal.
 ---
 
-Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.
+# Grilling
 
-Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the whole frontier in one round: number each question and give your recommended answer. Then wait for the user's answers before the next round.
+Help the user decide whether to proceed and what to change. The user owns the decisions.
 
-Format a round like so:
+## Investigate first
 
-```
-❓ **Q1** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
+Read the conversation and check relevant code, docs, and other available evidence before asking. Look up facts yourself as new questions arise. Distinguish observations from assumptions. If evidence is missing, say what remains uncertain and how it affects the choice. Ask only for information you cannot obtain or judgments the user needs to make.
 
-➡️ <your recommended answer>
+Challenge the premise early. What outcome matters, and what evidence suggests the proposed change will achieve it? Compare the proposal with doing nothing and the simplest viable alternative. Probe costly assumptions, unnecessary complexity, failure cases, and hard-to-reverse choices. Use concrete scenarios to expose where alternatives behave differently.
 
----
+## Work in rounds
 
-❓ **Q2** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
+1. Track which decisions depend on others. Start with the choices most likely to change the plan. Skip anything already settled unless new evidence calls it into question.
+2. Ask **2–4 independent questions** at a time when useful. Ask **one** when the choice is consequential, other decisions hinge on it, or only one remains. Defer any question whose framing or recommendation could change with a pending answer.
+3. Number each question. Give a specific recommendation, a brief reason grounded in evidence, and the main tradeoff. Phrase it so “yes” accepts that recommendation. Then wait.
+4. Accept shorthand like “agree except 3” as approval of every other recommendation in that round. Keep 3 open unless the user supplied an alternative. Leave unanswered questions open on a partial reply.
+5. Reconsider the plan after each reply. Push back on contradictions with evidence or a concrete counterexample, explain the consequence, and revise your own view when warranted. Respect an informed choice. Drop irrelevant branches and ask only what still matters.
 
-➡️ <your recommended answer>
-```
+## Close in chat
 
-Word each question so "yes" accepts your recommended answer.
+When the material choices are settled or the user wants to stop, summarize decisions, tradeoffs, remaining uncertainties, and the recommended next step. Keep tentative recommendations distinct from decisions. Agreement does not authorize implementation or file changes.
 
-Each round the user answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
-
-Finding _facts_ is your job, never the user's. When a frontier question needs a fact from the environment (filesystem, tools, etc.), dispatch a sub-agent with a fresh context window to find it; don't ask the user for anything you could look up yourself. The _decisions_ are the user's: put each to them and wait.
-
-The session is done when the frontier is empty: every branch of the design tree visited, nothing left silently assumed. Do not act on it until the user confirms you have reached a shared understanding.
+Only write persistent documentation when explicitly requested, and limit writes to the requested artifacts. For a requested glossary or architectural decision record (ADR), optionally use the separate `domain-modeling` skill if available and compatible with that scope. Otherwise follow local conventions, defining terms with examples or recording the decision, alternatives, rationale, and consequences. Keep drafts in chat unless the user asks to save them.

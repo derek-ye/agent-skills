@@ -16,7 +16,7 @@ it only in an artifact or link. One or two sentences can cover the whole chain.
 		- **Before:** What did the user encounter before the change? Ground it in their task or the UI they use; name a click or other interaction only when it helps explain the problem.
 		- **Impact:** Explain why that behavior matters to the user or maintainer.
 		- **Improvement:** State what the change makes better. Keep proposed outcomes distinct from changes already implemented and verified.
-		- **How, when useful:** Explain the approach only when it helps the reviewer understand a meaningful choice. Usually omit implementation details for small PRs.
+		- **How, when useful:** Explain the approach only when it helps the reviewer understand a meaningful choice. For necessary complexity, briefly say what must stay true and how the extra logic protects it. Usually omit implementation details for small PRs.
 		- Keep a brief reassurance when it resolves a likely reviewer concern, such as whether existing content remains readable. Include surfaces and input methods only when those distinctions matter to the change.
 	- **Links and evidence**
 		- Include known Slack discussion and Linear ticket links next to the context they support or on a short line below it. Retain links that explain the product decision or requirement.

@@ -5,7 +5,7 @@ import tempfile
 import unittest
 
 spec = importlib.util.spec_from_file_location(
-    "review_scope", Path(__file__).resolve().parents[1] / "skills/dev-workflow/scripts/review_scope.py"
+    "review_scope", Path(__file__).resolve().parents[1] / "skills/review/scripts/review_scope.py"
 )
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)

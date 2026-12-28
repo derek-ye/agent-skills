@@ -1,6 +1,6 @@
 ---
 name: learn-graph
-description: Read and maintain Derek's learning knowledge graph, a folder of linked markdown notes holding one idea per note, the reasoning that connects ideas, and dated evidence of what he has shown he understands. Use when a learning session needs to know what has been covered, when a lesson ends or pauses and what was taught must be saved, or when asked to look something up in, import notes into, check, or clean up the learning graph. Not for teaching or quizzing (use learn-probe or learn-teach), and not for his other notes or todos.
+description: Read and maintain Derek's learning knowledge graph, a folder of linked markdown notes holding one idea per note, the reasoning that connects ideas, and dated evidence of what he has shown he understands. Use when a learning session needs to know what has been covered, when a lesson ends or pauses and what was taught must be saved, or when asked to save or list pending learning goals, or to look something up in, import notes into, check, or clean up the learning graph. Not for teaching or quizzing (use learn-probe or learn-teach), and not for his other notes or todos.
 ---
 
 # Learning graph
@@ -9,12 +9,29 @@ The graph is the memory shared by every learning session. It lives in `~/Documen
 
 | Path | Holds |
 | --- | --- |
+| `Pending.md` | Optional list of explicit interests for later, separate from the graph. |
 | `Index.md` | One line per topic map. Start here. |
 | `Maps/<Topic>.md` | Links to the ideas in a topic, foundations first, and to its sessions. |
 | `Graph/<Name>.md` | One idea: its statement, what it follows from, and evidence. |
 | `Sessions/<date> <Goal>.md` | One sitting: goal, assessment, plan, log, summary. |
 
 Read [formats](references/formats.md) before writing any note. The helper is `scripts/graph.py` in this skill's folder; run it with `python3`. It only reads.
+
+For read-only, no-save or chat-only work, skip all writes, including setup and repairs.
+
+## Pending interests
+
+Use `graph.py pending` to list open goals on request. Listing never changes them.
+Only capture a goal the user explicitly wants to learn later or asks to queue.
+Use the existing private Learning Vault only. If unavailable or `Pending.md`
+redirects outside it, skip capture and say it was unsaved.
+
+Read [the queue format](references/formats.md#pending-interests) and re-read
+`Pending.md` immediately before editing. Skip equivalent open goals even if
+worded differently. Append just one unchecked line for each new goal, creating
+the file only on first capture. Preserve other text. Never record conversation
+context, inferred gaps, mastery or evidence. Never create ideas, maps or sessions
+from capture. To start a lesson from this list, use `learn-probe`.
 
 ## What the graph means
 

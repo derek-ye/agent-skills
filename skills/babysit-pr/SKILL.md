@@ -1,12 +1,117 @@
 ---
 name: babysit-pr
-description: Monitor a pull request through review and CI. Use when the user asks to monitor, watch, or babysit a PR.
+description: Take ownership of one or more open PRs or a delegated PR subtask. Use when Derek asks you to lead, babysit, manage review feedback, or iterate until he can review, approve and merge. Use the review skill for a one-time assessment.
 ---
 
-# Babysit PR
+# Own the PR through handoff
 
-Many repos have AI review bots. They're helpful, even if they are not always
-right.
+Derek is delegating the outcome. Take the lead from the first read through
+verification. Your default finish line is a change Derek can review and
+decide whether to approve and merge. For a delegated subtask, own that slice
+and return the evidence and remaining dependencies to its owner.
+
+## Start with the goal
+
+Read [Derek's code principles](../derek-code-principles/SKILL.md), the repo
+instructions, the PR and linked task, and relevant decisions from the
+conversation. Identify the user-visible outcome, what must stay unchanged
+and the simplest check that would prove it. Compare the entire diff to
+that goal before relying on review bots. Look for missing behavior even
+when CI is green and nobody commented.
+
+For each PR, verify the base, head SHA, draft state, stack dependencies,
+required checks, reviews, unresolved threads and conflicts. Work on
+independent PRs while others wait. Recheck dependent diffs when a base moves.
+
+## Make the routine decisions
+
+When Derek delegates ownership, investigate, implement scoped fixes, verify
+them, push to the intended PR branch within authorization, and follow through
+on CI and review. If you find a clear issue, fix it without asking Derek to
+manage another round. Choose the smallest sound solution using his preferences
+and the evidence. Own the result of any delegated work.
+
+Respect narrower requests such as read-only monitoring. Preserve unrelated
+work. Changing draft status, requesting reviewers, posting replies, resolving
+threads, approving, merging and deploying each need appropriate authorization.
+
+Interrupt Derek only for a material decision you cannot settle from the
+evidence, a real blocker or a required permission. Explain the consequence,
+recommend a path and ask for just the decision you need. Continue everything
+else you can. Report meaningful changes and new risks without narrating CI.
+
+## Learn from Derek
+
+Apply feedback immediately. After each exchange that changes a decision,
+use the learning guidance in Derek's code principles. Propose durable preferences
+for explicit approval. Keep PR-specific tradeoffs with this PR. On
+resume, check for newer guidance before reopening a decision.
+
+## Reviews
+
+Read existing human and bot feedback, including older unresolved threads.
+Verify each claim against the current head. Group repeated Atlas summaries,
+inline comments and CI reports by root cause. A new push invalidates old
+check results, but doesn't necessarily fix an old comment.
+
+Use [Derek's code principles](../derek-code-principles/SKILL.md) and explicit
+user decisions to adjudicate findings. Identify a real input, expected
+behavior, actual consequence and the layer responsible. Bot severity is
+advisory. Record each decision with evidence and any fix commit.
+
+- Fix demonstrated defects and misleading contracts with the smallest useful
+  change. Distinguish a candidate failure from an infrastructure flake.
+- Decline speculative guards, duplicate enforcement without a concrete benefit,
+  and unrelated cleanup. Explain the tradeoff. Revisit a settled decision only
+  when new evidence changes it.
+- For material uncertainty, use independent reviewers if authorized. Escalate
+  consequential unresolved choices with a recommendation. Continue unaffected work.
+
+Keep triage in the handoff unless publishing is authorized. For authorized
+replies use [leaving-pr-comments](../leaving-pr-comments/SKILL.md) and follow
+repo-specific review rules. Never resolve a thread just to satisfy a gate.
+
+## Verification and handoff
+
+Match final review to risk. A direct check can suffice for trivial changes.
+Use [review](../review/SKILL.md) on the complete candidate in fix mode within
+the delegated permissions. Automatically fix substantiated in-scope findings
+unless restricted to inspection. Reuse evidence, verify fixes before pushing, and
+review subsequent changes and their affected contracts. If tests change,
+apply [test-guidance](../test-guidance/SKILL.md) once within
+that pass. Recheck the remote head after pushing and wait for its checks.
+Avoid repeat work on unchanged findings.
+
+Before handing off, reread the latest diff as Derek would. Confirm the
+intended outcome, inspect the evidence, and check the current head for
+conflicts, CI failures and unresolved feedback. If the only remaining
+findings were deliberately declined, stop changing code. Finish required
+checks within scope. Do not wait for Derek's own approval before handing
+him the PR.
+
+Lead with a verdict for each PR. Point Derek to the most consequential
+part of the diff and explain what to look for.
+Include the link and head, proof, material tradeoffs, findings fixed or
+declined with reasons, and any action still needed. Separate code readiness
+from GitHub mergeability. Call out draft status, missing approvals, required
+threads or unavailable checks. Never describe a blocked PR as mergeable.
+
+When a review request is wanted, use `request-prs` if installed. Draft one
+copyable Markdown link per ready PR with fresh (+additions/-deletions) totals.
+Honor a requested model when delegating. Sending a draft requires separate
+permission.
+
+## Base branch and merging
+
+Check the actual target branch for conflicts, required freshness and
+overlapping changes before handoff. Preserve stack ancestry and follow the
+repo's branch-update rules. Ask before closing an obsolete PR.
+
+Treat watcher events as prompts to reassess. Stop at the requested outcome,
+a concrete blocker or a decision requiring the user.
+Hand off and unwatch each PR separately. Continue managing the others.
+Merge only when explicitly requested and the latest head satisfies all
+required checks, approvals, thread resolution and base-branch rules.
 
 ## Waiting
 
@@ -16,8 +121,8 @@ both on the same PR. Every watcher on a GitHub account shares one rate limit.
 
 ### In T3 Code: `watch_pull_request`
 
-Handle the existing checks and comments first. Then call
-`watch_pull_request` and end your turn. T3 Code wakes you with a message when
+Handle existing checks and comments first. Call `watch_pull_request` once per
+pending PR and end your turn. On a wake, keep existing watches. T3 Code wakes you when
 a check fails, the required checks pass, someone comments or reviews, or the
 branch conflicts.
 
@@ -63,8 +168,7 @@ It remembers what it already reported, so nothing that arrived in between is
 lost. If it says another pid already watches the PR, do not start a second one.
 Kill the old one only if its events do not reach you.
 
-With either watcher: when an event needs no action, end your turn without a
-message. Never post or say "still waiting".
+Skip repetitive status messages when an event needs no action.
 
 ## GitHub rate limits
 
@@ -72,48 +176,3 @@ message. Never post or say "still waiting".
 used up, the REST limit is separate and usually still has room. Use
 `gh api repos/<owner>/<repo>/pulls/<n>` to read a PR, and
 `gh api repos/<owner>/<repo>/commits/<sha>/check-runs` for checks.
-
-## Reviews
-
-Only act on checks and comments newer than the latest push. Verify every bot
-finding against the source before changing code. Fix real findings and CI
-failures, distinguish repository failures from infrastructure flakes, and reply
-with a written reason when dismissing false positives.
-
-If the repo has `.macroscope/check-run-agents/*.md`, read those rules before you
-reply to a Macroscope finding. Its findings cite them.
-
-CodeRabbit is advisory. Treat its findings like any other finding, but never
-wait for it and never hold a merge for it.
-
-If a review bot leaves feedback you believe is not worth addressing, reply with
-a written reason and resolve the comment. Use the `leaving-pr-comments` skill
-for every comment posted on the user's behalf.
-
-Screenshots and videos help as well, when you have a way to upload them.
-
-Keep the PR at the size the user's goal needs. Review loops tend to grow a
-PR one cheap-looking fix at a time. Fix real bugs in the intended case.
-Prove each fix before pushing. Apply [test-guidance](../test-guidance/SKILL.md)
-when tests change. Add a regression test only when it clears the repo's testing bar.
-Decline the rest with a written reason (citing the repo's testing bar when
-declining test asks), and list them as follow-ups: unneeded tests, guards for
-edge cases that do not matter, extra integration or compatibility, and small
-performance costs. Prefer the fix that deletes or narrows code.
-
-## Base branch and merging
-
-Keep an eye on changes to `main` and rebase when needed. `pr-wait` reports when
-new base commits touch this PR's files, and when the PR becomes BEHIND or DIRTY.
-`watch_pull_request` reports conflicts only, so check for BEHIND yourself
-before you call the PR ready.
-If an overlapping PR makes this one obsolete, stop monitoring, report it to the
-user, and ask before closing the PR unless closure was explicitly authorized.
-
-If nothing has changed, stay quiet rather than posting filler comments. Stop
-when `pr-wait` exits 0, or in T3 Code when the merge gate passes on the latest
-head. Merge only when the user explicitly requested it;
-otherwise report that the PR is ready. Right before a merge, run `git fetch` and
-check the PR again. Never merge when it is BEHIND or DIRTY, or when base commits
-that landed after the last green run touch this PR's files. Rebase, push, and
-wait for green again.

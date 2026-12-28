@@ -37,6 +37,31 @@ class LearningGraphTests(unittest.TestCase):
         return subprocess.run([sys.executable, str(SCRIPT), *args, "--vault", str(self.vault)],
                               capture_output=True, text=True)
 
+    def test_pending_is_optional_and_read_only(self):
+        queue = self.vault / "Pending.md"
+        result = self.run_graph("pending")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout, "")
+        self.assertFalse(queue.exists())
+
+        contents = ("# Later\n- [ ] Explain backpressure\n- [x] Old goal\n"
+                    "- [ ] explain   BACKPRESSURE\n- [ ] Compare queues\n")
+        queue.write_text(contents)
+        result = self.run_graph("pending")
+        self.assertEqual(result.stdout, "Explain backpressure\nCompare queues\n")
+        self.assertEqual(queue.read_text(), contents)
+        self.assertNotIn("backpressure", self.run_graph("outline").stdout)
+        self.assertIn("3 ideas, 1 maps, 0 errors", self.run_graph("lint").stdout)
+
+    def test_pending_stays_in_the_vault(self):
+        with tempfile.TemporaryDirectory() as external:
+            outside = Path(external) / "Other.md"
+            outside.write_text("- [ ] Outside goal")
+            (self.vault / "Pending.md").symlink_to(outside)
+            result = self.run_graph("pending")
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(result.stdout, "")
+
     def test_clean_vault_passes_lint(self):
         result = self.run_graph("lint")
         self.assertEqual(result.returncode, 0, result.stdout)

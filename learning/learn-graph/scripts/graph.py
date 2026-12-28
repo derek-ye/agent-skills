@@ -4,6 +4,7 @@
   graph.py outline [MAP]            ideas with statements and what they rest on
   graph.py neighbours NAME [-d N]   what an idea rests on and what it supports
   graph.py find WORD...             closest existing ideas (run before creating one)
+  graph.py pending                  open learning goals for later
   graph.py lint                     broken links, duplicates, cycles, oversized notes
 
 Add --vault PATH (anywhere on the line) to use a vault other than
@@ -130,6 +131,22 @@ def describe(vault, idea):
     if idea.evidence:
         line += "\n    latest: " + idea.evidence[-1][2:]
     return line
+
+
+def show_pending(root):
+    path = root / "Pending.md"
+    if not path.resolve().is_relative_to(root.resolve()):
+        sys.exit("Pending list outside the vault")
+    if not path.exists():
+        return
+    seen = set()
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("- [ ] "):
+            goal = line[6:].strip()
+            normalized = " ".join(goal.casefold().split())
+            if normalized and normalized not in seen:
+                print(goal)
+                seen.add(normalized)
 
 
 def cmd_outline(vault, args):
@@ -306,8 +323,14 @@ def main():
     p = sub.add_parser("find", parents=[common])
     p.add_argument("words", nargs="+")
     sub.add_parser("lint", parents=[common])
+    sub.add_parser("pending", parents=[common])
     args = parser.parse_args()
-    vault = Vault(args.vault.expanduser())
+    root = args.vault.expanduser()
+    if args.command == "pending":
+        if not (root / "Graph").is_dir():
+            parser.error("Learning vault unavailable")
+        return show_pending(root)
+    vault = Vault(root)
     handler = {"outline": cmd_outline, "neighbours": cmd_neighbours, "find": cmd_find, "lint": cmd_lint}
     sys.exit(handler[args.command](vault, args) or 0)
 

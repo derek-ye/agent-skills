@@ -1,20 +1,19 @@
 # Development and review workflow
 
-This replaces the former Claude CLI/bash editor-reviewer loops. The user requested
-this redesign on October 18, 2026. Existing code and PR taste remain in their own
-skills; this layer connects generation, evidence, review, and delivery.
-
 ## Entry points and ownership
 
-`dev-workflow` owns the full change. `review-pipeline` starts after implementation.
-Both call one `code-review-loop`; neither nests another review loop. The removed shell scripts
-must not be used as CI gates.
+[review](../skills/review/SKILL.md) owns preparation, verification and review.
+Standalone review preserves the candidate. “Review and fix” and
+[review-and-fix](../skills/review-and-fix/SKILL.md) apply and verify local fixes.
+[ship](../skills/ship/SKILL.md) and [babysit-pr](../skills/babysit-pr/SKILL.md)
+automatically fix substantiated in-scope findings within their own permissions.
+Only the caller manages delivery. Reuse current evidence and avoid nested reviews.
+An investigation ends with findings. Local-only work ends with local proof. Never expand the requested scope.
 
-One orchestrator owns intent, candidate identity, integration, finding triage, and
-the final report. Two independent reviewers inspect correctness/impact and
-structure/taste. An implementer (the parent or one delegate) changes code. Reviewers
-never write the target checkout. Agents can be from the same model; independence
-means fresh context and evidence, not a claim of statistical independence.
+One owner integrates changes and decides readiness. Choose independent reviewers
+or specialists according to the actual risks and available authorization.
+Reviewers inspect evidence without editing the candidate. Trivial changes can
+finish with a direct check. Disclose independence gaps.
 
 ## Generation
 
@@ -34,7 +33,7 @@ runtime data still need appropriate inspection; a patch hash is not build proof.
 A moving target branch is recorded separately from the merge base and needs
 integration validation before landing.
 
-No cleanup edits does not skip review. Deletions have no file-type filter. Run
+Scope the patch even when cleanup changes nothing. Deletions have no file-type filter. Run
 required project checks and exercise relevant real user paths, with observed
 inputs/results and side effects. Atoms' in-memory navigation and reload reset are
 separate claims; its demo does not establish backend security or durability.
@@ -45,19 +44,23 @@ remain open until fixed and verified. Agreement alone cannot pass a patch, and a
 single demonstrated blocker cannot be voted away. Optional taste suggestions do
 not create endless mandatory edits.
 
-Default maximum: three review rounds. Re-review fix deltas and affected contracts;
-no repeat findings without new evidence. Last-round fixes without fresh review
-return LIMIT_REACHED. Missing tools or undecidable safety claims are explicit.
-Outcome precedence: exhausted review/progress budget → LIMIT_REACHED; otherwise
-confirmed blockers → NEEDS_FIX; otherwise missing required evidence → INCONCLUSIVE;
-otherwise PASS. Required checks, final review, and evidence must cover final code.
+Recheck fix deltas and affected contracts. Continue while there is concrete
+authorized work. Stop when verified, genuinely blocked or awaiting a material
+decision. A confirmed outstanding blocker yields NEEDS_FIX. An unresolved
+required review condition yields BLOCKED. Otherwise a completed review can
+PASS. A skipped review has no verdict. Missing acceptance proof still prevents
+delivery readiness even if code review passes.
 
 ## PR and learning
 
 The briefing follows pr-description-style: user behavior, consequential approach,
 actual verification, material risks/gaps, and recovery when useful. Logs belong in
 linked artifacts. Prepared, published, merged, and deployed are distinct states.
-A passing review never expands authorization.
+Preserve approvals and verify each dependent diff against its intended base.
+Handle checks and feedback until handoff. Stop watches then and never merge
+under ship. Use [walkthrough](../skills/walkthrough/SKILL.md) for pairing and babysit-pr for separately
+requested ongoing ownership. Ask before filing tickets for unrelated debt.
+Keep private pilot evidence for retrospective, including clean outcomes.
 
 Improve from accepted/rejected findings, escaped bugs, review rounds, and human
 attention. Enforce deterministic rules with types/lints/scripts/tests. Use concrete
@@ -71,12 +74,15 @@ These are scenarios to exercise, not declarations of runtime success:
 | Case | Required behavior |
 | --- | --- |
 | Committed deletion only; no cleanup edits | Review deleted base code and consumers; do not skip |
-| Two reviewers agree, required browser missing | INCONCLUSIVE, not PASS |
+| Required browser proof missing | Withhold readiness and report the missing check |
 | One reviewer reproduces a serious defect, another says fine | Confirm and block; no majority vote |
-| Fix after final review round | LIMIT_REACHED until a new reviewed run covers it |
-| Required checks fail despite no findings | Never PASS; distinguish defect from environment gap |
+| Standalone review finds a blocker | Report NEEDS_FIX and leave the checkout unchanged |
+| Review and fix | Repair substantiated findings, reverify locally and leave remote state untouched |
+| Selected fixes only | Change the requested subset and discuss the remainder |
+| Late fix | Verify the delta and affected contracts |
+| Required checks fail despite no findings | Withhold readiness and distinguish defect from environment gap |
 | Repeated dismissed nit with no new evidence | Stop churn; preserve reason |
-| Reviewer unavailable | Disclose sequential fallback; INCONCLUSIVE if independence was required |
+| Reviewer unavailable | Disclose fallback and report BLOCKED if independence was required |
 | Candidate changes after proof | Re-scope and rerun affected checks/review |
 | Ordinary prose edit | Proportional checks; no compulsory browser/team ceremony |
 | Generated output changed | Inspect source/generation, regenerate with actual owning command |
