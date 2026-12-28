@@ -54,9 +54,10 @@ brief plus the common boundary. The first pass covers the whole candidate.
    integrity, concurrency, downstream contracts, and safety assumptions.
 2. **Structure and taste:** read [derek-code-pass](../derek-code-pass/SKILL.md) as a
    review rubric, without making its edits. Find material complexity or
-   maintainability regressions; formatter nits belong in tooling. Explicitly run
-   its 80/20 test-value pass for added/changed tests and return keep/cut/consolidate
-   decisions with remaining proof, even when no cuts are warranted. For UI work use
+   maintainability regressions; formatter nits belong in tooling. When tests change, apply
+   [test-guidance](../test-guidance/SKILL.md) as the test-value
+   pass. Report keep/cut/consolidate decisions and remaining proof. In review-only
+   mode suggest cuts without editing. For UI work use
    [design preferences](../derek-design-preferences/SKILL.md).
 
 Return substantiated findings or explicitly none. Each finding needs an ID,
