@@ -41,7 +41,7 @@ Link every skill directory under `~/.agents/skills` (Codex) and
 ```sh
 for dir in "$HOME/.agents/skills" "$HOME/.claude/skills"; do
   mkdir -p "$dir"
-  for skill in "$PWD"/skills/*/; do
+  for skill in "$PWD"/skills/*/ "$PWD"/learning/*/; do
     [ -e "$dir/$(basename "$skill")" ] || ln -s "${skill%/}" "$dir/$(basename "$skill")"
   done
 done
@@ -75,6 +75,8 @@ this repository's skill collection to clients supporting that plugin format.
 - `update-weekly-todos`: maintain concise Obsidian action lists.
 - `ponytail`: upstream minimal-code skill; provenance and license in its directory.
 - `socratic-tutor`: upstream Jane Street Socratic tutoring skill; provenance and license in its directory.
+- `learn-probe`, `learn-teach`, `learn-graph`: a tutor that probes the edge of understanding, teaches in single
+  reasoning steps, and keeps a private knowledge graph. They live together in [`learning/`](learning/README.md).
 - `grill-me`: upstream Matt Pocock interview skill that stress-tests a plan round by
   round; it calls `grilling`. Provenance in each directory.
 - `full-send`: upstream Theo Browne (tstack) skill that takes a change to a merged PR

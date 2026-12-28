@@ -28,7 +28,8 @@ done
 
 echo "## Skills"
 for repo in "${repos[@]}"; do
-  for skill in "$repo"/skills/*/; do
+  for skill in "$repo"/skills/*/ "$repo"/learning/*/; do
+    [ -d "$skill" ] || continue
     skill=${skill%/}; name=$(basename "$skill")
     if [ ! -f "$skill/SKILL.md" ]; then echo "NO-SKILL-MD $skill"; continue; fi
     fm=$(sed -n '2,/^---$/p' "$skill/SKILL.md" | sed -n 's/^name: *//p' | tr -d '"')
